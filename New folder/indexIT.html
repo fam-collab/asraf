@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexCore IT Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #090E1C;
+    --bg2:       #0F1829;
+    --card:      #131E33;
+    --border:    #1E3050;
+    --cyan:      #00D4FF;
+    --cyan-dim:  rgba(0,212,255,0.12);
+    --cyan-glow: rgba(0,212,255,0.35);
+    --white:     #EEF4FA;
+    --muted:     #7A92AD;
+    --accent2:   #3A7BFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 6%;
+    background: rgba(9,14,28,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.3rem; font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+  .logo span { color: var(--cyan); }
+  nav ul { list-style: none; display: flex; gap: 32px; }
+  nav ul a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--cyan); }
+  .nav-cta {
+    background: var(--cyan); color: var(--bg) !important;
+    padding: 8px 20px; border-radius: 6px;
+    font-weight: 600 !important; color: #000 !important;
+    transition: box-shadow 0.2s, opacity 0.2s !important;
+  }
+  .nav-cta:hover { box-shadow: 0 0 18px var(--cyan-glow); opacity: 0.92; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 6% 80px;
+    position: relative; overflow: hidden;
+  }
+
+  /* Grid overlay — the signature element */
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+  /* Radial cyan bloom */
+  #hero::after {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,212,255,0.12) 0%, transparent 70%);
+    top: -100px; right: -150px;
+    pointer-events: none;
+  }
+
+  .hero-inner { position: relative; z-index: 1; max-width: 760px; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 24px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 28px; height: 1px; background: var(--cyan);
+  }
+
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+    font-weight: 700; line-height: 1.1;
+    letter-spacing: -0.03em; margin-bottom: 24px;
+  }
+  h1 em {
+    font-style: normal; color: var(--cyan);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem; color: var(--muted);
+    max-width: 520px; margin-bottom: 44px; line-height: 1.75;
+  }
+
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--cyan); color: #000;
+    padding: 14px 32px; border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; letter-spacing: 0.01em;
+    transition: box-shadow 0.25s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { box-shadow: 0 0 28px var(--cyan-glow); transform: translateY(-2px); }
+  .btn-ghost {
+    border: 1px solid var(--border); color: var(--white);
+    padding: 14px 32px; border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500; font-size: 0.95rem;
+    text-decoration: none; letter-spacing: 0.01em;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 72px;
+    padding-top: 40px; border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem; font-weight: 700; color: var(--cyan);
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 96px 6%; }
+  .sec-label {
+    font-size: 0.72rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--cyan);
+    margin-bottom: 14px;
+  }
+  .sec-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 700; letter-spacing: -0.025em;
+    margin-bottom: 16px;
+  }
+  .sec-sub { color: var(--muted); max-width: 520px; line-height: 1.75; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--bg2); }
+  .services-header { margin-bottom: 56px; }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 28px 32px;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--accent2));
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .service-card:hover {
+    border-color: rgba(0,212,255,0.4);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,212,255,0.1);
+    transform: translateY(-3px);
+  }
+  .service-card:hover::before { opacity: 1; }
+
+  .card-icon {
+    width: 44px; height: 44px;
+    background: var(--cyan-dim);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+  }
+  .card-category {
+    font-size: 0.68rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--cyan);
+    margin-bottom: 8px;
+  }
+  .card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem; font-weight: 600;
+    margin-bottom: 14px; color: var(--white);
+  }
+  .card-items {
+    list-style: none; display: flex; flex-direction: column; gap: 7px;
+  }
+  .card-items li {
+    font-size: 0.83rem; color: var(--muted);
+    display: flex; align-items: flex-start; gap: 8px;
+    line-height: 1.45;
+  }
+  .card-items li::before {
+    content: '›'; color: var(--cyan);
+    font-size: 1rem; line-height: 1.3; flex-shrink: 0;
+  }
+
+  /* ── WHY US ── */
+  #why {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .why-text .sec-sub { margin-bottom: 40px; }
+  .why-features { display: flex; flex-direction: column; gap: 28px; }
+  .why-item { display: flex; gap: 20px; }
+  .why-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: var(--cyan-dim);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; margin-top: 2px;
+  }
+  .why-item-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; margin-bottom: 4px;
+  }
+  .why-item p { font-size: 0.87rem; color: var(--muted); line-height: 1.65; }
+
+  .why-visual {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 36px;
+    position: relative; overflow: hidden;
+  }
+  .why-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .visual-inner { position: relative; z-index: 1; }
+  .visual-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .tech-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag {
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    color: var(--cyan);
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 0.78rem; font-weight: 500;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg2); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: start; margin-top: 56px;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 32px; }
+  .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+  .contact-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: var(--cyan-dim);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .contact-item-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .contact-item-val { font-family: 'Space Grotesk', sans-serif; font-weight: 500; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 7px; }
+  .field label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.05em; }
+  .field input, .field textarea, .field select {
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--white); border-radius: 8px;
+    padding: 11px 14px; font-family: 'Inter', sans-serif;
+    font-size: 0.88rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    border-color: var(--cyan);
+  }
+  .field textarea { resize: vertical; min-height: 100px; }
+  .field select option { background: var(--card); }
+  .submit-btn {
+    background: var(--cyan); color: #000;
+    border: none; border-radius: 8px;
+    padding: 14px; cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    transition: box-shadow 0.25s, transform 0.2s;
+    margin-top: 4px;
+  }
+  .submit-btn:hover { box-shadow: 0 0 24px var(--cyan-glow); transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 6%;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  footer .logo { font-size: 1.1rem; }
+  footer p { font-size: 0.8rem; color: var(--muted); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    #why { grid-template-columns: 1fr; gap: 40px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 32px; }
+    section { padding: 72px 5%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Nex<span>Core</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">IT Solutions &amp; Infrastructure</div>
+    <h1>Built for networks<br>that <em>never sleep</em></h1>
+    <p class="hero-sub">
+      From structured cabling and firewall configuration to smart home automation and enterprise NAS — we design, deploy, and secure the technology that keeps your business running.
+    </p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#contact" class="btn-ghost">Request a Consultation</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Solution Categories</div>
+      </div>
+      <div>
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Support Available</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div class="sec-label">What We Do</div>
+    <h2 class="sec-title">End-to-end IT Solutions</h2>
+    <p class="sec-sub">Every layer of your technology stack — physically installed, properly configured, and professionally managed.</p>
+  </div>
+
+  <div class="service-grid">
+
+    <div class="service-card">
+      <div class="card-icon">🔌</div>
+      <div class="card-category">Infrastructure</div>
+      <div class="card-title">IT Infrastructure &amp; Cabling</div>
+      <ul class="card-items">
+        <li>Network cabling (Cat5e / Cat6 / Cat6A)</li>
+        <li>Keystone Jack installation</li>
+        <li>Patch panel &amp; patchable patching</li>
+        <li>Cable commissioning &amp; testing</li>
+        <li>Cable management &amp; trunking</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="card-icon">🌐</div>
+      <div class="card-category">Networking</div>
+      <div class="card-title">Network Configuration</div>
+      <ul class="card-items">
+        <li>Firewall setup &amp; policy configuration</li>
+        <li>Unifi Gateway / Firewall deployment</li>
+        <li>Unifi L1, L2, L3 switch configuration</li>
+        <li>Unifi Access Point setup &amp; RF planning</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="card-icon">📷</div>
+      <div class="card-category">Security</div>
+      <div class="card-title">CCTV &amp; Surveillance</div>
+      <ul class="card-items">
+        <li>Unifi CCTV installation &amp; configuration</li>
+        <li>Hikvision IP camera installation</li>
+        <li>Zigbee CCTV installation</li>
+        <li>UNVR / UNVR Pro / UNVR Enterprise NVR setup</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="card-icon">🔐</div>
+      <div class="card-category">Access Control</div>
+      <div class="card-title">Access &amp; Biometrics</div>
+      <ul class="card-items">
+        <li>ZKTeco Biometric attendance systems</li>
+        <li>ZKTeco Face recognition door locks</li>
+        <li>ZKTeco access panel configuration</li>
+        <li>ZKTeco internal door lock systems</li>
+        <li>Unifi Face Lock integration</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="card-icon">🏠</div>
+      <div class="card-category">Home Automation</div>
+      <div class="card-title">Smart Home &amp; Zigbee</div>
+      <ul class="card-items">
+        <li>Zigbee smart home configuration</li>
+        <li>Smart lights, AC, &amp; window curtains</li>
+        <li>Automated garage doors &amp; water pumps</li>
+        <li>Unifi &amp; Zigbee intercom systems</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="card-icon">💾</div>
+      <div class="card-category">NAS Systems</div>
+      <div class="card-title">Storage &amp; Server Solutions</div>
+      <ul class="card-items">
+        <li>Synology local-to-remote server configuration</li>
+        <li>QNAP NAS local server setup</li>
+        <li>Unifi UNAS deployment &amp; management</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="card-icon">📞</div>
+      <div class="card-category">PBX</div>
+      <div class="card-title">Business Phone Systems</div>
+      <ul class="card-items">
+        <li>Avaya IP phone configuration</li>
+        <li>Avaya PBX system deployment</li>
+        <li>Extension routing &amp; call management</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" style="padding: 96px 6%;">
+  <div class="why-text">
+    <div class="sec-label">Why NexCore</div>
+    <h2 class="sec-title">One partner.<br>Every layer.</h2>
+    <p class="sec-sub sec-sub">You shouldn't need four vendors to connect your office, secure your cameras, and automate your building. We handle the full stack — from the cable in the wall to the dashboard on your phone.</p>
+    <div class="why-features">
+      <div class="why-item">
+        <div class="why-icon">⚡</div>
+        <div>
+          <div class="why-item-title">Fast, Clean Installations</div>
+          <p>Structured, documented, and tested — every run labelled, every port mapped, every config backed up.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🔒</div>
+        <div>
+          <div class="why-item-title">Security-First Mindset</div>
+          <p>From VLAN segmentation to camera firmware hardening — security is baked in, not bolted on.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🛠️</div>
+        <div>
+          <div class="why-item-title">Certified Brand Expertise</div>
+          <p>Hands-on experience with Unifi, Hikvision, ZKTeco, Synology, QNAP, and Avaya ecosystems.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="why-visual">
+    <div class="visual-inner">
+      <div class="visual-title">Technologies We Work With</div>
+      <div class="tech-tags">
+        <span class="tag">Ubiquiti Unifi</span>
+        <span class="tag">Hikvision</span>
+        <span class="tag">ZKTeco</span>
+        <span class="tag">Synology</span>
+        <span class="tag">QNAP</span>
+        <span class="tag">Avaya</span>
+        <span class="tag">Zigbee</span>
+        <span class="tag">UNVR Pro</span>
+        <span class="tag">Cat6A Cabling</span>
+        <span class="tag">VLAN / SSID</span>
+        <span class="tag">pfSense</span>
+        <span class="tag">L3 Switching</span>
+        <span class="tag">PoE+</span>
+        <span class="tag">IP Cameras</span>
+        <span class="tag">NAS RAID</span>
+        <span class="tag">Biometrics</span>
+        <span class="tag">Smart Home</span>
+        <span class="tag">PBX / SIP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label">Get In Touch</div>
+  <h2 class="sec-title">Let's build something reliable</h2>
+  <p class="sec-sub">Tell us about your project and we'll get back to you within one business day with a clear plan and honest quote.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-val">UAE — Serving Dubai, Sharjah &amp; Northern Emirates</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-val">info@nexcore-it.ae</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-item-label">Phone / WhatsApp</div>
+          <div class="contact-item-val">+971 XX XXX XXXX</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-item-label">Working Hours</div>
+          <div class="contact-item-val">Sun – Thu, 8:00 AM – 6:00 PM</div>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" placeholder="Ahmed Al Mansouri">
+        </div>
+        <div class="field">
+          <label>Company</label>
+          <input type="text" placeholder="Your Company LLC">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" placeholder="you@company.ae">
+        </div>
+        <div class="field">
+          <label>Phone</label>
+          <input type="tel" placeholder="+971 50 000 0000">
+        </div>
+      </div>
+      <div class="field">
+        <label>Service Required</label>
+        <select>
+          <option value="">Select a service…</option>
+          <option>IT Infrastructure &amp; Cabling</option>
+          <option>Networking (Unifi / Firewall)</option>
+          <option>CCTV &amp; Surveillance</option>
+          <option>Access Control &amp; Biometrics</option>
+          <option>Home Automation</option>
+          <option>NAS / Storage Systems</option>
+          <option>PBX / Phone Systems</option>
+          <option>Multiple / Full Site</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Project Details</label>
+        <textarea placeholder="Describe your site, requirements, or questions…"></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Send Request →</button>
+      <div id="form-msg" style="font-size:0.85rem;color:var(--cyan);display:none;margin-top:8px;">
+        ✓ Message sent! We'll be in touch shortly.
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Nex<span>Core</span></div>
+  <p>© 2026 NexCore IT Solutions. UAE.</p>
+  <p style="color:var(--muted)">Infrastructure · Networking · Security · Automation</p>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('form-msg').style.display = 'block';
+    e.target.reset();
+    setTimeout(() => { document.getElementById('form-msg').style.display = 'none'; }, 5000);
+  }
+</script>
+</body>
+</html>
